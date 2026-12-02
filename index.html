@@ -11,16 +11,104 @@
     <meta name="description" content="TEXT FÜR UNTERZEILE IN SUCHMASCHINEN HIER EINGEBEN" />
 </head>
 
-<body>
+<body id="home">
 
     <div class="navigation">
-        <div class="name">Lili-Rose Hofstetter</div>
-    <a href="projekt.html" class="projekt">projekt</a>
+        <!-- <div class="name">Lili-Rose Hofstetter</div> -->
+    <a href="#home" class="projekt">projekt</a>
         <div class="über-mich">über mich</div>
     </div>
+<div class="composition">
+  <a class="card black" href="motion.html"><img src="bilder/Animation/500ani-cover.jpg" alt="Animationsprojekt"></a>
+  <a class="card red" href="blickwechsel.html"><img src="bilder/Animation/Blickwechsel/500Lili-Rose_Hofstetter_Blickwechsel-endplakat_2026 Kopie.jpg" alt="Blickwechsel Endplakat"></a>
+  <a class="card lime" href="corporate design.html"><img src="bilder/Animation/corporate design/500ladensign.jpg" alt="Ladensign"></a>
+  <a class="card green" href="layout1.html"><img src="bilder/Animation/Layout1/500Layout1-cover-frontal.jpg" alt="Layout 1 Cover"></a>
+  <a class="card white" href="london.html"><img src="bilder/Animation/London/500London-coverhand.jpg" alt="London Cover"></a>
+  <a class="card blue" href="musikplakat.html"><img src="bilder/Animation/Musikplakat/500MAK26_Hofstetter_Lili-Rose_Plakat Kopie.jpg" alt="Musikplakat"></a>
+  <a class="card yellow" href="prepress.html"><img src="bilder/Animation/Prepress/500prepress-fächer.jpg" alt="Prepress Fächer"></a>
+  <a class="card purple" href="technische illu.html"><img src="bilder/Animation/Tech illu./500Experiment1.jpg" alt="Technische Illustration"></a>
+  <div class="card black black-overlap" aria-hidden="true"><img src="bilder/Animation/500ani-cover.jpg" alt=""></div>
+</div>
+
+<script>
+  (() => {
+    const composition = document.querySelector(".composition");
+    const storageKey = "portfolio-circle-turn";
+    const returnKey = "portfolio-returning-from-project";
+    const turnDuration = 90000;
+
+    if (!composition) return;
+
+    const restartAnimations = () => {
+      const cards = composition.querySelectorAll(".card");
+      sessionStorage.removeItem(storageKey);
+      sessionStorage.removeItem(returnKey);
+      composition.classList.remove("is-returning");
+      composition.style.animation = "none";
+      composition.style.animationDelay = "0s";
+      cards.forEach((card) => {
+        card.style.animation = "none";
+      });
+      void composition.offsetWidth;
+      composition.style.animation = "";
+      composition.style.animationDelay = "";
+      cards.forEach((card) => {
+        card.style.animation = "";
+      });
+    };
+
+    try {
+      const returningFromProject = sessionStorage.getItem(returnKey) === "true";
+      sessionStorage.removeItem(returnKey);
+
+      if (returningFromProject) {
+        const savedState = JSON.parse(sessionStorage.getItem(storageKey));
+        if (savedState && Number.isFinite(savedState.elapsed) && Number.isFinite(savedState.savedAt)) {
+          const elapsedSinceLeave = Math.max(0, Date.now() - savedState.savedAt);
+          const turnTime = (savedState.elapsed + elapsedSinceLeave) % turnDuration;
+          composition.classList.add("is-returning");
+          composition.style.animationDelay = `-${turnTime}ms`;
+        }
+      } else {
+        sessionStorage.removeItem(storageKey);
+      }
+    } catch {
+      sessionStorage.removeItem(storageKey);
+      sessionStorage.removeItem(returnKey);
+    }
+
+    composition.querySelectorAll("a.card").forEach((cardLink) => {
+      cardLink.addEventListener("click", (event) => {
+        if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+          sessionStorage.setItem(returnKey, "true");
+        }
+      });
+    });
+
+    document.querySelector(".navigation .projekt")?.addEventListener("click", (event) => {
+      event.preventDefault();
+      restartAnimations();
+    });
+
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) sessionStorage.removeItem(returnKey);
+    });
+
+    window.addEventListener("pagehide", () => {
+      if (sessionStorage.getItem(returnKey) !== "true") return;
+
+      const turnAnimation = composition.getAnimations().find(
+        (animation) => animation.animationName === "composition-slow-turn"
+      );
+      const elapsed = turnAnimation && Number.isFinite(turnAnimation.currentTime)
+        ? turnAnimation.currentTime
+        : 0;
+
+      sessionStorage.setItem(storageKey, JSON.stringify({ elapsed, savedAt: Date.now() }));
+    });
+  })();
+</script>
 
 </body>
-
-<script src="/js/script.js"></script>
 
 </html>
