@@ -1,0 +1,22 @@
+.navigation{
+    height: 100px;
+    display: grid;
+    grid-template-columns: 20%, 40%, 20%, 20%;
+    padding: 15px 10px 0px 10px;
+}
+
+.name {
+grid-column: 1/2;
+font-size: 30px;
+}
+
+.projekt {
+grid-column: 3/4;
+text-align: right;
+}
+
+.über-mich {
+grid-column: 4/5;
+text-align: right;
+}
+
