@@ -138,6 +138,24 @@ body {
     object-fit: contain;
 }
 
+.motion__video-box {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100svh;
+    background: #000;
+}
+
+.motion__video-box video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.motion-page .layout1__grid > .motion__video-box:has(+ .motion__video-box) {
+    margin-bottom: 200px;
+}
+
 .blickwechsel-page .layout1__box:nth-child(6) img {
     object-position: center 27%;
 }
@@ -147,6 +165,176 @@ body {
 }
 
 .blickwechsel__video-box:has(+ .blickwechsel__video-box) {
+    margin-bottom: 200px;
+}
+
+.prepress-page .layout1__grid > .prepress__overview {
+    background: #eeeeee;
+}
+
+.prepress-page .layout1__grid > .prepress__overview img {
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+.prepress-page .layout1__grid > .layout1__box:first-child img {
+    object-position: center 30%;
+}
+
+.musikplakat__schild img {
+    object-position: center top;
+}
+
+.layout1__grid > .musikplakat__schild {
+    margin-bottom: 200px;
+}
+
+.musikplakat__video-box video {
+    display: block;
+    width: auto;
+    max-width: 100vw;
+    height: 100%;
+    object-fit: contain;
+}
+
+.musikplakat__video-box {
+    width: fit-content;
+    max-width: 100vw;
+}
+
+.layout1__grid > .musikplakat__video-box {
+    margin-bottom: 200px;
+}
+
+.layout1__grid > .musikplakat__video-paar {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-self: center;
+    gap: 20px;
+    width: 70vw;
+    margin-bottom: 200px;
+}
+
+.musikplakat__video-paar > .musikplakat__video-square {
+    aspect-ratio: 1 / 1;
+    height: auto;
+}
+
+.musikplakat__video-square video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.musikplakat__video-square--right video {
+    object-position: center top;
+}
+
+.layout1__grid > .musikplakat__entwürfe {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 200px;
+}
+
+.musikplakat__entwurf img {
+    object-fit: cover;
+}
+
+.musikplakat__entwürfe > .musikplakat__entwurf:nth-child(2) img {
+    object-position: 40% center;
+}
+
+.corporate-page .layout1__grid > .corporate__logos {
+    background: #fff;
+}
+
+.corporate-page .layout1__grid > .corporate__logos img {
+    object-fit: contain;
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__image {
+    background: #fff;
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__image img {
+    object-fit: contain;
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__image:nth-child(3) img {
+    object-fit: cover;
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__image:first-child img {
+    transform: translateX(-3%);
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__zoom img {
+    transform: translateX(1%) scale(1.1);
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__experiment img {
+    transform: scale(1.2);
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__experiment-one img {
+    transform: scale(1);
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__rotate-90 img {
+    transform: rotate(90deg);
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__rotate-left-90 img {
+    transform: rotate(-90deg);
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__experiment.tech-illu__rotate-90 img {
+    transform: rotate(90deg) scale(1.2);
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__experiment.tech-illu__rotate-left-90 img {
+    transform: rotate(-90deg) scale(1.2);
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__experiment-four img {
+    transform: translateY(2%) rotate(-90deg) scale(0.7);
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__typo-crop img {
+    transform: scale(1.08);
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__typo2-fill img {
+    object-fit: cover;
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__typo3-fill img {
+    object-fit: cover;
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__typo3-fill {
+    margin-bottom: 200px;
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__typo4-fill img {
+    object-fit: cover;
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__typo4-fill {
+    margin-bottom: 200px;
+}
+
+.tech-illu-page .layout1__grid > .tech-illu__last-zoom img {
+    transform: translateX(-8%) scale(1.1);
+}
+
+.corporate-page .layout1__grid > .layout1__box:has(+ .corporate__portrait),
+.corporate-page .layout1__grid > .corporate__portrait {
     margin-bottom: 200px;
 }
 
@@ -211,6 +399,10 @@ body {
   animation: composition-slow-turn 90s linear 0s infinite;
 }
 
+.composition:has(> a.card:hover) {
+  animation-play-state: paused;
+}
+
 @keyframes composition-slow-turn {
   from {
     transform: translate(calc(-50% + 45px), calc(-50% - 50px)) rotate(0turn);
@@ -251,12 +443,36 @@ body {
 }
 
 .composition .card.green img {
-  transform: scale(1.55);
-  object-position: 60% center;
+  transform: scale(1.1);
+  object-position: 75% center;
 }
 
 .composition .card.lime img {
-  transform: scale(1.55);
+  transform: scale(1.25);
+}
+
+.composition .card.white img {
+  transform: scale(1.15);
+}
+
+.composition .card.blue img {
+  transform: scale(1.3);
+}
+
+.composition .card[href="london.html"] img {
+  transform: scale(1.2);
+}
+
+.composition .card[href="corporate design.html"] img {
+  transform: scale(1.5);
+}
+
+.composition .card.yellow img {
+  transform: scale(1.1);
+}
+
+.composition .card.red img {
+  transform: scale(1.2);
 }
 
 /* Einzelne Karten */
@@ -498,7 +714,7 @@ body {
 .black-overlap {
   z-index: 21;
   pointer-events: none;
-  clip-path: polygon(67% 62%, 100% 62%, 100% 100%, 58% 100%);
+  clip-path: polygon(51% 54%, 100% 54%, 100% 100%, 41% 100%);
 }
 
 
