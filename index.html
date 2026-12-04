@@ -15,8 +15,9 @@
 
     <div class="navigation">
         <!-- <div class="name">Lili-Rose Hofstetter</div> -->
-    <a href="#home" class="projekt">projekt</a>
-        <div class="über-mich">über mich</div>
+    <a href="#home" class="projekt"><span>projekte</span></a>
+        <a href="ueber-mich.html" class="über-mich"><span>über mich</span></a>
+
     </div>
 <div class="composition">
   <a class="card black" href="motion.html"><img src="bilder/Animation/500ani-cover.jpg" alt="Animationsprojekt"></a>
@@ -29,12 +30,18 @@
   <a class="card lime" href="technische illu.html"><img src="bilder/Animation/Tech illu./500Experiment1.jpg" alt="Technische Illustration"></a>
   <div class="card black black-overlap" aria-hidden="true"><img src="bilder/Animation/500ani-cover.jpg" alt=""></div>
 </div>
+<div class="home-name" aria-label="Lili-Rose Hofstetter">
+  <span>Lili-Rose</span>
+  <span class="home-name__dot" aria-hidden="true"></span>
+  <span>Hofstetter</span>
+</div>
 
 <script>
   (() => {
     const composition = document.querySelector(".composition");
     const storageKey = "portfolio-circle-turn";
     const returnKey = "portfolio-returning-from-project";
+    const aboutReturnKey = "portfolio-returning-from-about";
     const turnDuration = 90000;
 
     if (!composition) return;
@@ -43,6 +50,7 @@
       const cards = composition.querySelectorAll(".card");
       sessionStorage.removeItem(storageKey);
       sessionStorage.removeItem(returnKey);
+      sessionStorage.removeItem(aboutReturnKey);
       composition.classList.remove("is-returning");
       composition.style.animation = "none";
       composition.style.animationDelay = "0s";
@@ -59,13 +67,17 @@
 
     try {
       const returningFromProject = sessionStorage.getItem(returnKey) === "true";
+      const returningFromAbout = sessionStorage.getItem(aboutReturnKey) === "true";
       sessionStorage.removeItem(returnKey);
+      sessionStorage.removeItem(aboutReturnKey);
 
-      if (returningFromProject) {
+      if (returningFromAbout || returningFromProject) {
         const savedState = JSON.parse(sessionStorage.getItem(storageKey));
         if (savedState && Number.isFinite(savedState.elapsed) && Number.isFinite(savedState.savedAt)) {
           const elapsedSinceLeave = Math.max(0, Date.now() - savedState.savedAt);
-          const turnTime = (savedState.elapsed + elapsedSinceLeave) % turnDuration;
+          const turnTime = returningFromAbout
+            ? savedState.elapsed % turnDuration
+            : (savedState.elapsed + elapsedSinceLeave) % turnDuration;
           composition.classList.add("is-returning");
           composition.style.animationDelay = `-${turnTime}ms`;
         }
@@ -75,6 +87,7 @@
     } catch {
       sessionStorage.removeItem(storageKey);
       sessionStorage.removeItem(returnKey);
+      sessionStorage.removeItem(aboutReturnKey);
     }
 
     composition.querySelectorAll("a.card").forEach((cardLink) => {
@@ -88,6 +101,12 @@
     document.querySelector(".navigation .projekt")?.addEventListener("click", (event) => {
       event.preventDefault();
       restartAnimations();
+    });
+
+    document.querySelector(".navigation .über-mich")?.addEventListener("click", (event) => {
+      if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        sessionStorage.setItem(returnKey, "true");
+      }
     });
 
     window.addEventListener("pageshow", (event) => {
@@ -107,7 +126,8 @@
       sessionStorage.setItem(storageKey, JSON.stringify({ elapsed, savedAt: Date.now() }));
     });
   })();
-</script>
+</script> 
+
 
 </body>
 

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Über mich – Lili-Rose Hofstetter</title>
+</head>
+<body class="layout1-page about-page">
+    <div class="navigation">
+        <a href="index.html" class="projekt"><span>projekte</span></a>
+        <a href="ueber-mich.html" class="über-mich" aria-current="page"><span>über mich</span></a>
+    </div>
+    <main class="layout1">
+        <section class="layout1__grid" aria-label="Über Lili-Rose Hofstetter">
+            <section class="blickwechsel__about">
+                <div class="blickwechsel__about-text">
+                    <h2>Lili-Rose Hofstetter</h2>
+                    <p>Ich heisse Lili-Rose Hofstetter und bin eine offene und lernbereite Grafikerin im 5. Semester an der Fachklasse Grafik Luzern. Besonders interessieren mich Editorial Design, Plakat Design, Illustration und Motion Design. Ich experimentiere gerne mit Farben sowie mit analogen und digitalen Techniken. Als Ausgleich treibe ich Sport und reise gerne, wobei ich meine Eindrücke gerne fotografisch festhalte. Ich bin neugierig auf Neues und freue mich darauf, unterschiedliche gestalterische Wege zu entdecken und meine Fähigkeiten weiterzuentwickeln. </p>
+                    <a class="about-contact" href="mailto:lili-rose_hofstetter@hotmail.com">Kontakt</a>
+                </div>
+            </section>
+            <div class="layout1__box layout1__box--wide about__portrait">
+                <img src="bilder/Animation/über-mich/portrair-portfolio.jpg" alt="Porträt von Lili-Rose Hofstetter">
+            </div>
+        </section>
+    </main>
+<script>
+    document.querySelector(".navigation .projekt")?.addEventListener("click", (event) => {
+        if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+            sessionStorage.setItem("portfolio-returning-from-about", "true");
+        }
+    });
+</script>
+</body>
+</html>
