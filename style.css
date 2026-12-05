@@ -495,29 +495,38 @@ body {
   top: 50%;
   left: 50%;
   margin: 0;
+  -webkit-transform-origin: 305px 390px;
   transform-origin: 305px 390px;
+  -webkit-transform: translate(calc(-50% + 45px), calc(-50% - 40px));
   transform: translate(calc(-50% + 45px), calc(-50% - 40px));
+  -webkit-animation: composition-slow-turn 90s linear 0s infinite;
   animation: composition-slow-turn 90s linear 0s infinite;
 }
 
 .composition:has(> a.card:hover) {
+  -webkit-animation-play-state: paused;
   animation-play-state: paused;
 }
 
 .home-name {
   position: fixed;
-  z-index: 20;
-  top: 50%;
-  left: 50%;
+  z-index: 31;
+  top: 25px;
+  right: 40px;
+  left: auto;
   display: flex;
   align-items: center;
   gap: 0.18em;
-  transform: translate(-50%, -50%);
+  transform: none;
   color: #000;
   font-size: 16px;
   line-height: 1;
   white-space: nowrap;
-  pointer-events: none;
+  text-decoration: none;
+}
+
+.home-name > span:not(.home-name__dot):hover {
+  color: #5f97e6;
 }
 
 .home-name__dot {
@@ -534,6 +543,15 @@ body {
   }
   to {
     transform: translate(calc(-50% + 45px), calc(-50% - 40px)) rotate(1turn);
+  }
+}
+
+@-webkit-keyframes composition-slow-turn {
+  from {
+    -webkit-transform: translate(calc(-50% + 45px), calc(-50% - 40px)) rotate(0turn);
+  }
+  to {
+    -webkit-transform: translate(calc(-50% + 45px), calc(-50% - 40px)) rotate(1turn);
   }
 }
 
@@ -678,6 +696,7 @@ body {
   --fan-y: 0px;
   --fan-rotation: 0deg;
   --fan-delay: 0ms;
+  -webkit-animation: circle-fan-in 1800ms cubic-bezier(0.16, 1, 0.3, 1) var(--fan-delay) both;
   animation: circle-fan-in 1800ms cubic-bezier(0.16, 1, 0.3, 1) var(--fan-delay) both;
   will-change: transform, opacity;
 }
@@ -739,8 +758,10 @@ body {
 }
 
 .composition.is-returning > .card {
+  -webkit-animation: none;
   animation: none;
   opacity: 1;
+  -webkit-transform: rotate(var(--fan-rotation));
   transform: rotate(var(--fan-rotation));
 }
 
@@ -755,12 +776,25 @@ body {
   }
 }
 
+@-webkit-keyframes circle-fan-in {
+  from {
+    -webkit-transform: translate(var(--fan-x), var(--fan-y)) rotate(0deg) scale(0.12);
+    opacity: 0;
+  }
+  to {
+    -webkit-transform: rotate(var(--fan-rotation));
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .composition {
+    -webkit-animation: none;
     animation: none;
   }
 
   .composition > .card {
+    -webkit-animation: none;
     animation: none;
     will-change: auto;
   }
@@ -838,6 +872,7 @@ body {
 .black-overlap {
   z-index: 21;
   pointer-events: none;
+  -webkit-clip-path: polygon(51% 54%, 100% 54%, 100% 100%, 41% 100%);
   clip-path: polygon(51% 54%, 100% 54%, 100% 100%, 41% 100%);
 }
 
