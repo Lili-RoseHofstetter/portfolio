@@ -496,7 +496,7 @@ body {
   left: 50%;
   margin: 0;
   transform-origin: 305px 390px;
-  transform: translate(calc(-50% + 45px), calc(-50% - 50px));
+  transform: translate(calc(-50% + 45px), calc(-50% - 40px));
   animation: composition-slow-turn 90s linear 0s infinite;
 }
 
@@ -530,10 +530,10 @@ body {
 
 @keyframes composition-slow-turn {
   from {
-    transform: translate(calc(-50% + 45px), calc(-50% - 50px)) rotate(0turn);
+    transform: translate(calc(-50% + 45px), calc(-50% - 40px)) rotate(0turn);
   }
   to {
-    transform: translate(calc(-50% + 45px), calc(-50% - 50px)) rotate(1turn);
+    transform: translate(calc(-50% + 45px), calc(-50% - 40px)) rotate(1turn);
   }
 }
 
@@ -850,6 +850,12 @@ body {
   left: 360px;
   top: 100px;
 }
+
+.composition > .purple {
+  left: 45px;
+  top: 435px;
+}
+
 
 
 
