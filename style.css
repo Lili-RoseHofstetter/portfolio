@@ -788,11 +788,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .composition {
-    -webkit-animation: none;
-    animation: none;
-  }
-
   .composition > .card {
     -webkit-animation: none;
     animation: none;
