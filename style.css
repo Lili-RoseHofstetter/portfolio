@@ -499,8 +499,8 @@ body {
   transform-origin: 305px 390px;
   -webkit-transform: translate(calc(-50% + 45px), calc(-50% - 40px));
   transform: translate(calc(-50% + 45px), calc(-50% - 40px));
-  -webkit-animation: composition-slow-turn 90s linear 0s infinite;
-  animation: composition-slow-turn 90s linear 0s infinite;
+  -webkit-animation: composition-slow-turn 75s linear 0s infinite;
+  animation: composition-slow-turn 75s linear 0s infinite;
 }
 
 .composition:has(> a.card:hover) {
